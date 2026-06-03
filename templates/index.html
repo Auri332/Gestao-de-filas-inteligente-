@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema de Gestao de Filas - Branch and Bound</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Optimizacao combinatoria</p>
+        <h1>Sistema de Gestao de Filas e Atendimento Inteligente</h1>
+        <p class="subtitle">Branch and Bound Best-First com Min-Heap, poda por custo, SLA e comparacao com FIFO.</p>
+      </div>
+      <button id="btnOtimizarTop" class="btn primary">Otimizar</button>
+    </header>
+
+    <main class="container">
+      <section class="workbench">
+        <div class="editor">
+          <div class="panel-head">
+            <h2>Cenario</h2>
+            <div class="counter-control">
+              <label for="numBalcoes">Balcoes</label>
+              <input id="numBalcoes" type="number" min="1" max="6" value="3" />
+            </div>
+          </div>
+
+          <div class="client-table" id="clientTable"></div>
+
+          <div class="actions">
+            <button id="btnAdd" class="btn">Adicionar cliente</button>
+            <button id="btnReset" class="btn ghost">Restaurar exemplo</button>
+            <button id="btnOtimizar" class="btn primary">Otimizar cenario</button>
+          </div>
+        </div>
+
+        <aside class="summary">
+          <h2>Resultado</h2>
+          <div class="status" id="status">Pronto para calcular.</div>
+          <div class="metric-list">
+            <div><span>Espera media B&B</span><strong id="esperaMedia">-</strong></div>
+            <div><span>Espera media FIFO</span><strong id="fifoMedia">-</strong></div>
+            <div><span>Espera media Prioridade</span><strong id="prioridadeMedia">-</strong></div>
+            <div><span>Melhoria vs FIFO</span><strong id="melhoria">-</strong></div>
+            <div><span>Tempo de execucao</span><strong id="tempoExecucao">-</strong></div>
+            <div><span>Nos explorados</span><strong id="nosExplorados">-</strong></div>
+            <div><span>Forca bruta teorica</span><strong id="forcaBruta">-</strong></div>
+            <div><span>Podas custo/SLA</span><strong id="podas">-</strong></div>
+            <div><span>Reducao da busca</span><strong id="eficiencia">-</strong></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Gantt Branch and Bound</h2>
+          <span class="hint">Linha temporal por balcao</span>
+        </div>
+        <div class="gantt-wrap">
+          <div id="gantt" class="gantt"></div>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <div class="panel">
+          <h2>Ordem cronologica</h2>
+          <div id="ordemPorBalcoes" class="order-list"></div>
+        </div>
+        <div class="panel">
+          <h2>Espera individual e SLA</h2>
+          <div id="esperaClientes" class="table"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
